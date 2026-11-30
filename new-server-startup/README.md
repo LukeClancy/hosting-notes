@@ -135,9 +135,15 @@ systemctl enable --now auto-update.timer
 - finally: keep an eye out for that log file!
 
 ## Additional: Timeout Screen
-IN PROGRESS: my screen has decided to continually be on.
+The ideal scenario is that the screen turns off and the computer locks without keyboard input but remains running.
+My computer's screen wouldn't turn off. I ran out of time to solve this. In the end I can always just ssh so I ended up taking a hardware approach - I took the
+back off the computer and unplugged the screen.
 
+Here are some notes at attempting a software solution:
 - To automatically turn off screen after a certain amount of time but have it reactivate on a button:
 - See "Automatically blankscreen tty1" [here](https://wiki.archlinux.org/title/Display_Power_Management_Signaling)
+- See [session lock](https://wiki.archlinux.org/title/Session_lock)
 - `systemctl edit autovt@.service --drop-in=screen-timeout`
 - Add: `ExecStart=/usr/bin/setterm -blank 15 -powerdown 20`
+
+Please PR if you find the solution. Solution should work with multi-user.target and computer should remain running.
