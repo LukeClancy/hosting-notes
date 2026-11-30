@@ -103,7 +103,7 @@ date >> /root/auto-update.log
 out=$(pacman -Syu --noconfirm 2>&1)
 echo $out >> /root/auto-update.log
 # reboot if the word reboot occurs in the results
-grep -qi reboot <<< "$out" && reboot
+grep -q "Reboot is recommended due to" <<< "$out" && reboot
 ```
 - create service: `/etc/systemd/system/auto-update.service`
 ```
